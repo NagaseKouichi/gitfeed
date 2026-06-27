@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GitFeed 设置</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app-shell settings-shell">
+      <section class="topbar">
+        <div>
+          <h1>设置</h1>
+          <p id="settingsSummary">配置同步频率和分批请求策略</p>
+        </div>
+        <button id="backHome" class="icon-button" type="button" title="返回首页" aria-label="返回首页">
+          <span>←</span>
+        </button>
+      </section>
+
+      <section class="settings settings-page">
+        <form id="settingsForm" class="settings-form settings-form-page">
+          <label>
+            <span>GitHub Token</span>
+            <input id="token" name="token" type="password" autocomplete="off" placeholder="ghp_...">
+          </label>
+          <label>
+            <span>查询频率（分钟）</span>
+            <input id="intervalMinutes" name="intervalMinutes" type="number" min="1" max="1440" step="1">
+          </label>
+          <label>
+            <span>每批仓库数</span>
+            <input id="batchSize" name="batchSize" type="number" min="1" max="100" step="1">
+          </label>
+          <label>
+            <span>批次间隔（秒）</span>
+            <input id="batchDelaySeconds" name="batchDelaySeconds" type="number" min="0" max="3600" step="1">
+          </label>
+          <label>
+            <span>每批并发数</span>
+            <input id="batchConcurrency" name="batchConcurrency" type="number" min="1" max="100" step="1">
+          </label>
+          <label>
+            <span>低活跃阈值（天）</span>
+            <input id="inactiveRepoDays" name="inactiveRepoDays" type="number" min="0" max="3650" step="1">
+          </label>
+          <label>
+            <span>低活跃复查间隔（小时）</span>
+            <input id="inactiveCheckIntervalHours" name="inactiveCheckIntervalHours" type="number" min="0" max="8760" step="1">
+          </label>
+          <label class="checkbox-label">
+            <input id="fetchWindowEnabled" name="fetchWindowEnabled" type="checkbox">
+            <span>启用获取时间段</span>
+          </label>
+          <label class="checkbox-label">
+            <input id="includePrereleases" name="includePrereleases" type="checkbox">
+            <span>包含 Pre-release</span>
+          </label>
+          <label>
+            <span>获取开始时间</span>
+            <input id="fetchWindowStart" name="fetchWindowStart" type="time">
+          </label>
+          <label>
+            <span>获取结束时间</span>
+            <input id="fetchWindowEnd" name="fetchWindowEnd" type="time">
+          </label>
+          <button type="submit">保存设置</button>
+        </form>
+        <div id="status" class="status settings-status"></div>
+      </section>
+    </main>
+    <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="/settings.js" type="module"></script>
+  </body>
+</html>

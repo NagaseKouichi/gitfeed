@@ -1,0 +1,15 @@
+services:
+  gitfeed:
+    build: .
+    container_name: gitfeed
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      TZ: "Asia/Tokyo"
+    volumes:
+      - gitfeed-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  gitfeed-data:

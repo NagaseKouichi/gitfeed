@@ -1,0 +1,411 @@
+:root {
+  color-scheme: light;
+  --bg: #f7f8fb;
+  --panel: #ffffff;
+  --text: #1c2430;
+  --muted: #677285;
+  --line: #dfe4ec;
+  --accent: #1f7a5f;
+  --accent-strong: #135f49;
+  --warning: #a44b12;
+  --shadow: 0 12px 30px rgba(28, 36, 48, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: 0;
+}
+
+a {
+  color: inherit;
+}
+
+.app-shell {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 28px 0 48px;
+}
+
+.topbar,
+.settings,
+.feed-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.1;
+}
+
+.topbar p {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+.icon-button {
+  width: 44px;
+  height: 44px;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0;
+  background: var(--panel);
+  color: var(--accent);
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  font-size: 24px;
+  text-decoration: none;
+}
+
+.icon-button span {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+}
+
+.sync-button span {
+  transform: translateY(1px);
+}
+
+.icon-button:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.settings {
+  margin-top: 24px;
+  padding: 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.settings-form {
+  display: grid;
+  grid-template-columns: minmax(240px, 1.4fr) repeat(4, minmax(120px, 0.6fr)) auto;
+  gap: 14px;
+  align-items: end;
+  width: 100%;
+}
+
+.settings-shell {
+  max-width: 820px;
+}
+
+.settings-page {
+  display: block;
+}
+
+.settings-form-page {
+  grid-template-columns: 1fr 1fr;
+}
+
+.settings-form-page label:first-child {
+  grid-column: 1 / -1;
+}
+
+.settings-form-page button {
+  justify-self: start;
+}
+
+label {
+  display: grid;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.checkbox-label {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+}
+
+input {
+  width: 100%;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 12px;
+  background: #fff;
+  color: var(--text);
+  font: inherit;
+}
+
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+
+button {
+  height: 42px;
+  border: 0;
+  border-radius: 8px;
+  padding: 0 16px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+button:hover {
+  background: var(--accent-strong);
+}
+
+.status {
+  min-width: 0;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: right;
+}
+
+.status-strip {
+  margin-top: 12px;
+}
+
+.settings-status {
+  margin-top: 14px;
+  text-align: left;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 20;
+  min-width: 140px;
+  max-width: calc(100% - 32px);
+  padding: 11px 16px;
+  border-radius: 8px;
+  background: #1c2430;
+  color: #fff;
+  box-shadow: 0 14px 32px rgba(28, 36, 48, 0.18);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 10px);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.feed-header {
+  margin: 28px 0 14px;
+}
+
+.feed-header h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.count-badge {
+  min-width: 42px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: #e9f3ef;
+  color: var(--accent-strong);
+  font-weight: 800;
+}
+
+.release-list {
+  display: grid;
+  gap: 12px;
+}
+
+.release-card {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 8px 22px rgba(28, 36, 48, 0.06);
+}
+
+.release-card header {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: #e8ecf2;
+}
+
+.repo-name {
+  margin: 0 0 4px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.release-title {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+.release-title a,
+.repo-name a {
+  text-decoration: none;
+}
+
+.release-title a:hover,
+.repo-name a:hover {
+  text-decoration: underline;
+}
+
+.release-date {
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.release-body {
+  margin: 0;
+  color: #394657;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fafbfc;
+}
+
+.pill.warning {
+  border-color: #f0c49f;
+  background: #fff4eb;
+  color: var(--warning);
+}
+
+.sentinel {
+  min-height: 56px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+
+.empty {
+  padding: 38px 20px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.floating-top-button {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 15;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 160ms ease, transform 160ms ease, background-color 160ms ease;
+}
+
+.floating-top-button.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    width: min(100% - 20px, 1120px);
+    padding-top: 18px;
+  }
+
+  .topbar {
+    align-items: flex-start;
+  }
+
+  .topbar-actions {
+    flex-shrink: 0;
+  }
+
+  .settings {
+    display: block;
+  }
+
+  .settings-form,
+  .settings-form-page {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-form-page label:first-child {
+    grid-column: auto;
+  }
+
+  .status {
+    min-width: 0;
+    margin-top: 12px;
+    text-align: left;
+  }
+
+  .release-card header {
+    grid-template-columns: 40px 1fr;
+  }
+
+  .release-date {
+    grid-column: 2;
+    white-space: normal;
+  }
+
+  .floating-top-button {
+    right: 14px;
+    bottom: 14px;
+    width: 42px;
+    height: 42px;
+  }
+}

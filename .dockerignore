@@ -1,0 +1,9 @@
+.git
+.agents
+.codex
+__pycache__/
+*.py[cod]
+data/
+.DS_Store
+Dockerfile
+docker-compose.yml
